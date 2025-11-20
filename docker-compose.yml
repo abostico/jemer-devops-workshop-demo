@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  # Servicio del Backend
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: demo_backend
+    ports:
+      - "8080:8080"
+    environment:
+      - WELCOME_MESSAGE=¡Hola desde Docker Compose!
+      - PORT=8080
+    networks:
+      - demo-net
+
+  # Servicio del Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      # ¡Aquí enseñamos a pasar el ARG!
+      args:
+        REACT_APP_VERSION: docker-compose-v1.0
+    container_name: demo_frontend
+    ports:
+      - "80:80"
+    networks:
+      - demo-net
+    depends_on:
+      - backend
+    # Comando para crear el 'env.js' y luego iniciar Nginx
+    command:
+      - /bin/sh
+      - -c
+      - |
+        echo "window.env = { REACT_APP_BACKEND_URL: 'http://localhost:8080' }" > /usr/share/nginx/html/env.js &&
+        nginx -g 'daemon off;'
+
+networks:
+  demo-net:
+    driver: bridge

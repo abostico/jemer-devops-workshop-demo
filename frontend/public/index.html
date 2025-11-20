@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Demo Workshop DevOps</title>
+    <!-- 
+      Carga la configuración de entorno ANTES que el resto de la app.
+      Este archivo NO es generado por 'npm run build'.
+      Será creado y subido a S3 por nuestro script/pipeline de despliegue.
+      Para Docker Compose, lo crearemos con un comando.
+    -->
+    <script src="%PUBLIC_URL%/env.js"></script>
+  </head>
+  <body>
+    <!-- <h1>Hello from HTML</h1> -->
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+  </body>
+</html>

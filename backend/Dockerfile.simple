@@ -1,0 +1,22 @@
+# --- ETAPA ÚNICA (Simple, pero ineficiente) ---
+# Para la demo del Módulo 1: "Por qué esto NO es ideal"
+
+# 1. Base
+FROM node:24.5.0-alpine
+
+# 2. Directorio de trabajo
+WORKDIR /usr/src/app
+
+# 3. Copiar TODO (incluyendo node_modules, .env, etc. si no usamos .dockerignore)
+# ¡Esto hace que la imagen sea ENORME y lenta de buildear!
+COPY . .
+
+# 4. Instalar dependencias
+# Esto se ejecutará CADA VEZ que cambiemos una línea de código.
+RUN npm install
+
+# 5. Exponer puerto
+EXPOSE 8080
+
+# 6. Comando de inicio
+CMD [ "npm", "start" ]

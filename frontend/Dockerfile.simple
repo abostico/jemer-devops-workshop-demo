@@ -1,0 +1,24 @@
+# --- ETAPA ÚNICA (Simple, pero pesado e inseguro) ---
+# Para la demo del Módulo 1: "Por qué esto NO es ideal"
+
+# 1. Base
+FROM node:24.5.0-alpine
+
+# 2. Directorio de trabajo
+WORKDIR /app
+
+# 3. Copiar TODO
+COPY . .
+
+# 4. Instalar dependencias (incluyendo devDependencies)
+RUN npm install
+
+# 5. Buildear la app
+RUN npm run build
+
+# 6. ¡Problema! No tenemos un servidor web optimizado.
+# Esto usará el servidor de desarrollo de React (npm start), que no es para producción.
+EXPOSE 3000
+CMD [ "npm", "start" ]
+
+# Esta imagen pesará más de 1GB y no es eficiente.

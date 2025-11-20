@@ -7,11 +7,11 @@ Este proyecto contiene el código para el frontend y backend de la aplicación d
 * `/.github/workflows`: Pipelines de CI/CD para GitHub Actions
 * `/scripts`: Scripts para despliegues manuales
 
-## Local Sin Docker
+## Prueba local Sin Docker
 1. **Backend**: `WELCOME_MESSAGE="Hello from Environment Variable" npm start &`
 2. **Frontend**: `REACT_APP_BACKEND_URL=http://localhost:8080 npm run start`
 
-## Local Con Docker
+## Prueba local Con Docker
 ### Build
 1. **Backend**:  `docker build -t workshop-demo-backend -f backend/Dockerfile backend`
 2. **Frontend**: `docker build -t workshop-demo-frontend -f frontend/Dockerfile frontend`
